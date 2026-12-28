@@ -175,7 +175,9 @@
         <input id="authPassword" type="password" class="field" required placeholder="Sua senha">
       </div>
       <button type="submit" class="btn btn-primary w-full">Entrar</button>
-      <button type="button" id="authSignup" class="btn btn-ghost w-full">Criar conta</button>
+      <button type="button" id="forgotPassword" class="btn btn-ghost w-full">
+  Esqueci minha senha
+</button>
       <p id="authMessage" class="text-sm text-slate-400" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -2054,6 +2056,26 @@ function init() {
 document.addEventListener('DOMContentLoaded', init);
 const authScreen = document.getElementById('authScreen');
 const authForm = document.getElementById('authForm');
+  const forgotPassword = document.getElementById('forgotPassword');
+
+forgotPassword.addEventListener('click', async () => {
+  const email = document.getElementById('authEmail').value.trim();
+
+  if (!email) {
+    authMessage.textContent = 'Digite seu e-mail primeiro.';
+    return;
+  }
+
+  authMessage.textContent = 'Enviando link de recuperação...';
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: 'https://icarocc98-hub.github.io/localsite-os/'
+  });
+
+  authMessage.textContent = error
+    ? error.message
+    : 'Confira seu e-mail para redefinir a senha.';
+});
 const authMessage = document.getElementById('authMessage');
 const authSignup = document.getElementById('authSignup');
 
@@ -2097,7 +2119,28 @@ authSignup.addEventListener('click', async () => {
     : 'Conta criada! Confira seu e-mail, se for solicitado.';
 });
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
+supabaseClient.auth.onAuthStateChange(async (event, session) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    const newPassword = prompt('Digite sua nova senha:');
+
+    if (newPassword && newPassword.length >= 6) {
+      const { error } = await supabaseClient.auth.updateUser({
+        password: newPassword
+      });
+
+      alert(error ? error.message : 'Senha alterada com sucesso!');
+    } else if (newPassword !== null) {
+      alert('A senha precisa ter pelo menos 6 caracteres.');
+    }
+  }
+
+  currentUser = session?.user || null;
+  showAuthScreen(!!session);
+
+  if (session) {
+    await loadApp();
+  }
+});
   currentUser = session?.user || null;
   showAuthScreen(!!session);
 
