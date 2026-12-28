@@ -2141,13 +2141,6 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
     await loadApp();
   }
 });
-  currentUser = session?.user || null;
-  showAuthScreen(!!session);
-
-  if (currentUser) {
-    setTimeout(() => loadCloudLeads(), 0);
-  }
-});
 </script>
 </body>
 </html>
