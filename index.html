@@ -160,7 +160,7 @@
       </div>
     </nav>
   </header>
-<section id="authScreen" class="mx-auto max-w-md px-4 py-16">
+<section id="authScreen" class="mx-auto flex min-h-screen max-w-md items-center justify-center px-4 py-8">
   <div class="rounded-2xl border border-white/10 bg-ink-900 p-6">
     <h2 class="mb-2 text-2xl font-bold text-white">Entrar no MenuRadar ia </h2>
     <p class="mb-6 text-sm text-slate-400">Entre na sua conta para acessar seus leads.</p>
@@ -2080,7 +2080,7 @@ const authMessage = document.getElementById('authMessage');
 const authSignup = document.getElementById('authSignup');
 
 function showAuthScreen(loggedIn) {
-  authScreen.style.display = loggedIn ? 'none' : 'block';
+  authScreen.style.display = loggedIn ? 'none' : 'flex';
   document.querySelectorAll('header, main').forEach(element => {
     element.style.display = loggedIn ? '' : 'none';
   });
