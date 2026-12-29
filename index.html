@@ -2103,7 +2103,7 @@ authForm.addEventListener('submit', async (event) => {
     : 'Login realizado!';
 });
 
-authSignup.addEventListener('click', async () => {
+if (authSignup) authSignup.addEventListener('click', async () => {
   authMessage.textContent = 'Criando conta...';
 
   const email = document.getElementById('authEmail').value;
