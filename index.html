@@ -901,7 +901,8 @@ out center 400;`;
   return {
     id: `osm-${el.type}-${el.id}`,
     name: t.name, nicheKey, city: cityName, uf, address,
-    phone: t.phone || t['contact:phone'] || t['contact:mobile'] || t.mobile || t['contact:whatsapp'] || '',
+    // OSM não confirma se o telefone possui WhatsApp; não expor como contato confirmado.
+    phone: '',
     rating: t.stars || t.rating || '', reviews: '',
     hours: t.opening_hours || '',
     instagram: t['contact:instagram'] || t.instagram || '',
