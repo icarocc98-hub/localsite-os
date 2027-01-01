@@ -170,7 +170,8 @@
     <p class="mt-1 font-mono text-xs tracking-[.18em] text-slate-400">PROSPECÇÃO • SITES • CRM</p>
   </div>
 </div>
-    <h2 class="mb-2 text-2xl font-bold text-white">Entrar no MenuRadar ia </h2>
+    <div class="w-full rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-2xl backdrop-blur-xl">
+    <h2 class="mb-2 text-2xl font-bold text-white">Entrar no MenuRadar IA</h2>
     <p class="mb-6 text-sm text-slate-400">Entre na sua conta para acessar seus leads.</p>
 
     <form id="authForm" class="space-y-4">
@@ -1601,7 +1602,6 @@ if (currentUser) {
     status: lead.status,
     notes: lead.notes,
     owner_id: currentUser.id,
-user_id: currentUser.id,
     created_at: lead.createdAt,
     updated_at: lead.updatedAt
   }, { onConflict: 'id' }).then(({ error }) => {
@@ -2089,9 +2089,18 @@ forgotPassword.addEventListener('click', async () => {
 const authMessage = document.getElementById('authMessage');
 const authSignup = document.getElementById('authSignup');
 
+async function loadApp() {
+  await loadCloudLeads();
+  updateBadge();
+  renderResults();
+  renderDemoPicker();
+  renderWaPicker();
+  fillDemoForm();
+}
+
 function showAuthScreen(loggedIn) {
   authScreen.style.display = loggedIn ? 'none' : 'flex';
-  document.querySelectorAll('header, main').forEach(element => {
+  document.querySelectorAll('header, main, footer').forEach(element => {
     element.style.display = loggedIn ? '' : 'none';
   });
 }
