@@ -1600,6 +1600,7 @@ if (currentUser) {
     status: lead.status,
     notes: lead.notes,
     owner_id: currentUser.id,
+user_id: currentUser.id,
     created_at: lead.createdAt,
     updated_at: lead.updatedAt
   }, { onConflict: 'id' }).then(({ error }) => {
