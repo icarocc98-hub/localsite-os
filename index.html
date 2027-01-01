@@ -970,7 +970,7 @@ async function searchBusinesses() {
     setStatus('loading', `Localizando <b>${esc(city)}/${uf}</b> no mapa…`);
     const place = await geocodeCity(city, uf);
     if (!place) throw new Error('cidade não encontrada no mapa');
-    setStatus('loading', `Consultando o OpenStreetMap: <b>${esc(niche.plural)}</b> em <b>${esc(place.name)}</b> sem site cadastrado… (pode levar até 1 minuto em cidades grandes)`);
+    setStatus('loading', `Consultando o OpenStreetMap: <b>${esc(niche.plural)}</b> em <b>${esc(place.name)}</b> sem site cadastrado no mapa… (pode levar até 1 minuto em cidades grandes)`);
     const els = await overpassSearch(place, niche);
     const seen = new Set();
     const items = els.map((el) => mapElement(el, nicheKey, city, uf)).filter((b) => {
@@ -981,7 +981,7 @@ async function searchBusinesses() {
     if (!els.length) throw new Error('OpenStreetMap retornou zero estabelecimentos. A consulta não encontrou dados.');
 if (!items.length) throw new Error(`Foram encontrados ${els.length} estabelecimentos, mas todos possuem site ou estão sem nome.`);
     state.results = items; state.isSample = false;
-    setStatus('ok', `<b>${items.length}</b> ${esc(niche.plural)} sem site encontradas em <b>${esc(city)}/${uf}</b>. Fonte: OpenStreetMap.`);
+    setStatus('ok', `<b>${items.length}</b> ${esc(niche.plural)} sem site cadastrado no OpenStreetMap em <b>${esc(city)}/${uf}</b>. Isso não garante que o negócio não tenha site.`);
   } catch (err) {
     console.warn('[MenuRadar IA] busca falhou:', err);
     const reason = err && err.name === 'AbortError' ? 'tempo de resposta esgotado' : (err && err.message) || 'erro desconhecido';
@@ -1030,7 +1030,7 @@ function cardHTML(b) {
       <div class="min-w-0 flex-1">
         <h3 class="truncate text-[17px] font-extrabold leading-tight tracking-tight text-white" title="${esc(b.name)}">${esc(b.name)}</h3>
         <p class="mt-1 truncate text-xs text-slate-400">${esc(n.label)} · ${esc(b.city)}/${esc(b.uf)}</p>
-        <div class="mt-2.5">${b.source === 'demo' ? '<span class="badge-amber">Exemplo</span>' : '<span class="badge-red"><i data-lucide="globe-lock" class="h-3 w-3"></i>Sem site</span>'}</div>
+        <div class="mt-2.5">${b.source === 'demo' ? '<span class="badge-amber">Exemplo</span>' : '<span class="badge-red"><i data-lucide="globe-lock" class="h-3 w-3"></i>Sem site no OSM</span>'}</div>
       </div>
       <div class="flex w-[68px] flex-none flex-col items-center text-center" title="Oportunidade: ${scLabel} · ${sc}%">
         <div class="grid h-[52px] w-[52px] place-items-center rounded-full" style="background:conic-gradient(${n.c1} ${sc * 3.6}deg,rgba(255,255,255,.09) 0);box-shadow:0 0 18px ${rgba(n.c1, 0.35)}">
@@ -1073,7 +1073,7 @@ function renderResults() {
   if (!state.results.length) { box.innerHTML = emptyProspectHTML(); bar.classList.add('hidden'); bar.classList.remove('flex'); icons(); return; }
   bar.classList.remove('hidden'); bar.classList.add('flex');
   const list = filteredResults();
-  $('#resultsCount').innerHTML = `<b class="text-white">${list.length}</b> de ${state.results.length} estabelecimentos ${state.isSample ? '<span class="text-amber-300">(dados de exemplo)</span>' : 'sem site'}`;
+  $('#resultsCount').innerHTML = `<b class="text-white">${list.length}</b> de ${state.results.length} estabelecimentos ${state.isSample ? '<span class="text-amber-300">(dados de exemplo)</span>' : 'sem site cadastrado no OSM'}`;
   box.innerHTML = list.length ? list.map(cardHTML).join('') : `<div class="col-span-full glass rounded-2xl p-8 text-center text-sm text-slate-400">Nenhum resultado com esses filtros.</div>`;
   icons();
 }
