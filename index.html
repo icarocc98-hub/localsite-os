@@ -1365,7 +1365,6 @@ function useSampleDemo() {
   const city = $('#fCity').value.trim() || 'São Paulo';
   const uf = $('#fState').value || 'SP';
   const b = sampleData(nk, city, uf)[0];
-  b.phone = b.phone || `(${DDD[uf] || 11}) 98888-7777`;
   state.extra[b.id] = b;
   state.demo = demoFromBiz(b);
   fillDemoForm(); renderDemoPicker(); renderDemo();
