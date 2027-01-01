@@ -698,6 +698,12 @@ function formatPhone(p) {
   if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
   return p;
 }
+function isLikelyLandline(p) {
+  let d = digitsOnly(String(p || '').split(/[;,\\/]/)[0]).replace(/^0+/, '');
+  if (d.startsWith('55') && d.length >= 12) d = d.slice(2);
+  // No Brasil, números com DDD + 8 dígitos costumam ser fixos.
+  return d.length === 10;
+}
 function ptHours(h) {
   if (!h) return '';
   const map = { Mo: 'Seg', Tu: 'Ter', We: 'Qua', Th: 'Qui', Fr: 'Sex', Sa: 'Sáb', Su: 'Dom', PH: 'Feriados' };
@@ -1016,6 +1022,7 @@ function cardHTML(b) {
   const scColor = sc >= 80 ? 'text-emerald-300' : sc >= 60 ? 'text-amber-300' : 'text-slate-400';
   const scLabel = sc >= 80 ? 'Alta' : sc >= 60 ? 'Média' : 'Baixa';
   const tel = waDigits(b.phone);
+  const landline = isLikelyLandline(b.phone);
   const mapUrl = b.osmUrl || (b.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name + ' ' + b.address)}` : '');
   const addr = b.address
     ? `<span class="text-slate-200">${esc(b.address)}</span>`
@@ -1043,7 +1050,7 @@ function cardHTML(b) {
 
     <ul class="relative mx-4 divide-y divide-white/[0.06] overflow-hidden rounded-xl border border-white/[0.07] bg-black/30">
       ${row('map-pin', 'bg-blue-500/15 text-blue-300', addr)}
-      ${row('phone', 'bg-green-500/15 text-green-300', b.phone ? `<a href="tel:+${tel}" class="font-semibold text-slate-100 hover:text-white">${esc(formatPhone(b.phone))}</a>` : '<span class="text-slate-500">Telefone não informado</span>')}
+      ${row('phone', 'bg-green-500/15 text-green-300', b.phone ? `<div><a href="tel:+${tel}" class="font-semibold text-slate-100 hover:text-white">${esc(formatPhone(b.phone))}</a>${landline ? '<p class="mt-1 text-xs font-medium text-amber-300">⚠ Fixo: confirme se tem WhatsApp.</p>' : ''}</div>` : '<span class="text-slate-500">Telefone não informado</span>')}
       ${row('star', 'bg-amber-500/15 text-amber-300', b.rating ? `<span><b class="text-amber-200">${esc(b.rating)}</b> <span class="tracking-tight text-amber-300/90">${stars(b.rating)}</span>${b.reviews ? ` <span class="text-slate-500">(${esc(b.reviews)} avaliações)</span>` : ''}</span>` : '<span class="text-slate-500">Sem avaliações públicas</span>')}
       ${b.hours ? row('clock', 'bg-white/[0.07] text-slate-400', `<span class="text-slate-300">${esc(ptHours(b.hours))}</span>`) : ''}
     </ul>
@@ -1053,7 +1060,7 @@ function cardHTML(b) {
       <button class="btn btn-sm ${saved ? 'border border-emerald-400/30 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/15' : 'btn-ghost'}" data-action="save" data-id="${b.id}"><i data-lucide="${saved ? 'bookmark-check' : 'bookmark-plus'}" class="h-4 w-4"></i>${saved ? 'Salvo no CRM' : 'Salvar no CRM'}</button>
     </div>
     <div class="relative flex items-center gap-2 p-4 pt-2.5">
-      <button data-action="whats" data-id="${b.id}" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20 hover:text-emerald-200"><i data-lucide="message-circle" class="h-3.5 w-3.5"></i>Abordar no WhatsApp</button>
+      ${landline ? '<span title="Telefone fixo: confirme manualmente se possui WhatsApp" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-amber-400/20 bg-amber-500/10 px-3 py-2 text-center text-xs font-semibold text-amber-300"><i data-lucide="alert-triangle" class="h-3.5 w-3.5"></i>Confirmar WhatsApp</span>' : `<button data-action="whats" data-id="${b.id}" class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-400/20 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/20 hover:text-emerald-200"><i data-lucide="message-circle" class="h-3.5 w-3.5"></i>Abordar no WhatsApp</button>`}
       ${mapUrl ? `<a href="${esc(mapUrl)}" target="_blank" rel="noopener" class="inline-flex flex-none items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-white/20 hover:text-white"><i data-lucide="map" class="h-3.5 w-3.5"></i>Ver no mapa</a>` : ''}
     </div>
   </article>`;
