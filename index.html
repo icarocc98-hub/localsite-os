@@ -925,7 +925,7 @@ function sampleData(nicheKey, city, uf) {
     id: `demo-${nicheKey}-${slug(city)}-${uf}-${i}`,
     name, nicheKey, city, uf,
     address: r() > 0.12 ? `${pick(streets)}, ${Math.floor(30 + r() * 1900)} · ${pick(hoods)} · ${city} - ${uf}` : '',
-    phone: r() > 0.18 ? `(${ddd}) 9${d4()}-${d4()}` : '',
+    phone: '', // Exemplo fictício: não gerar telefone que possa parecer contato real.
     rating: r() > 0.25 ? (4.1 + r() * 0.85).toFixed(1) : '',
     reviews: Math.floor(14 + r() * 260),
     hours: r() > 0.35 ? n.hours : '',
