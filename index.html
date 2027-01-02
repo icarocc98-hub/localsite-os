@@ -1030,7 +1030,7 @@ function cardHTML(b) {
   const igRaw = String(b.instagram || '').trim();
   const igMatch = igRaw.match(/(?:https?:\/\/)?(?:www\.)?instagram\.com\/([^/?#]+)/i);
   const igUser = (igMatch ? igMatch[1] : igRaw).replace(/^@/, '').trim();
-  const igUrl = igUser && /^[A-Za-z0-9._]+$/.test(igUser) ? \`https://www.instagram.com/\${encodeURIComponent(igUser)}/\` : '';
+  const igUrl = igUser && /^[A-Za-z0-9._]+$/.test(igUser) ? 'https://www.instagram.com/' + encodeURIComponent(igUser) + '/' : '';
   const mapUrl = b.osmUrl || (b.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name + ' ' + b.address)}` : '');
   const addr = b.address
     ? `<span class="text-slate-200">${esc(b.address)}</span>`
