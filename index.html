@@ -937,7 +937,7 @@ function sampleData(nicheKey, city, uf) {
     rating: r() > 0.25 ? (4.1 + r() * 0.85).toFixed(1) : '',
     reviews: Math.floor(14 + r() * 260),
     hours: r() > 0.35 ? n.hours : '',
-    instagram: r() > 0.5 ? '@' + slug(name).replace(/-/g, '') : '',
+    instagram: '', // Não inventar perfis em dados de demonstração.
     lat: null, lon: null, osmUrl: '',
     source: 'demo',
   }));
