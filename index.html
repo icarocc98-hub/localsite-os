@@ -1027,6 +1027,9 @@ function cardHTML(b) {
   const kind = phoneKind(b.phone);
   const landline = kind === 'landline';
   const canWhatsApp = kind === 'mobile';
+  const igRaw = String(b.instagram || '').trim();
+  const igUser = igRaw.replace(/^https?:\\/\\/(www\\.)?instagram\\.com\\//i, '').replace(/^@/, '').replace(/\\/.*$/, '').trim();
+  const igUrl = igUser ? `https://www.instagram.com/${encodeURIComponent(igUser)}/` : (/^https?:\\/\\//i.test(igRaw) ? igRaw : '');
   const mapUrl = b.osmUrl || (b.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name + ' ' + b.address)}` : '');
   const addr = b.address
     ? `<span class="text-slate-200">${esc(b.address)}</span>`
@@ -1055,6 +1058,7 @@ function cardHTML(b) {
     <ul class="relative mx-4 divide-y divide-white/[0.06] overflow-hidden rounded-xl border border-white/[0.07] bg-black/30">
       ${row('map-pin', 'bg-blue-500/15 text-blue-300', addr)}
       ${row('phone', 'bg-green-500/15 text-green-300', b.phone ? `<div><a href="tel:+${tel}" class="font-semibold text-slate-100 hover:text-white">${esc(formatPhone(b.phone))}</a>${landline ? '<p class="mt-1 text-xs font-medium text-amber-300">⚠ Fixo: confirme se tem WhatsApp.</p>' : kind === 'unknown' ? '<p class="mt-1 text-xs font-medium text-amber-300">⚠ Número fora do padrão: confirme antes de contactar.</p>' : ''}</div>` : '<span class="text-slate-500">Telefone não informado</span>')}
+      ${igUrl ? row('instagram', 'bg-pink-500/15 text-pink-300', `<a href="${esc(igUrl)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-pink-200 hover:text-pink-100">${esc(igRaw.startsWith('@') ? igRaw : '@' + igUser)} · Abrir Instagram ↗</a>`) : row('instagram', 'bg-pink-500/15 text-pink-300', '<span class="text-slate-500">Instagram não informado</span>')}
       ${row('star', 'bg-amber-500/15 text-amber-300', b.rating ? `<span><b class="text-amber-200">${esc(b.rating)}</b> <span class="tracking-tight text-amber-300/90">${stars(b.rating)}</span>${b.reviews ? ` <span class="text-slate-500">(${esc(b.reviews)} avaliações)</span>` : ''}</span>` : '<span class="text-slate-500">Sem avaliações públicas</span>')}
       ${b.hours ? row('clock', 'bg-white/[0.07] text-slate-400', `<span class="text-slate-300">${esc(ptHours(b.hours))}</span>`) : ''}
     </ul>
